@@ -1,0 +1,18 @@
+@model Borrow
+@{
+    ViewData["Title"] = "Kitap İade";
+}
+
+<h2>Kitap İade</h2>
+
+<div class="card p-4">
+    <p><strong>Kitap:</strong> @Model.Book?.BookName</p>
+    <p><strong>Üye:</strong> @Model.Member?.Name @Model.Member?.Surname</p>
+    <p><strong>Ödünç Tarihi:</strong> @Model.BorrowDate.ToString("dd.MM.yyyy HH:mm")</p>
+
+    <form asp-action="Return" method="post">
+        <input asp-for="Id" type="hidden" />
+        <button class="btn btn-success">İade Al</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

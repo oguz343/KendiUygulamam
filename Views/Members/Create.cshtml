@@ -1,0 +1,88 @@
+@model Member
+@{
+    ViewData["Title"] = "Üye Ekle";
+}
+
+<h2>Üye Ekle</h2>
+
+<form asp-action="Create" method="post" class="card p-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Surname" class="form-label"></label>
+            <input asp-for="Surname" class="form-control" />
+            <span asp-validation-for="Surname" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="TC" class="form-label"></label>
+            <input asp-for="TC" class="form-control" />
+            <span asp-validation-for="TC" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="SchoolNumber" class="form-label"></label>
+            <input asp-for="SchoolNumber" class="form-control" />
+            <span asp-validation-for="SchoolNumber" class="text-danger"></span>
+        </div>
+       <div class="col-md-6 mb-3">
+    <label asp-for="PhoneNumber" class="form-label"></label>
+    <input asp-for="PhoneNumber" class="form-control" id="phoneInput" placeholder="(5__) ___ __ __" />
+    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+</div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Class" class="form-label"></label>
+            <input asp-for="Class" class="form-control" />
+            <span asp-validation-for="Class" class="text-danger"></span>
+        </div>
+    </div>
+
+    <button class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const phoneInput = document.getElementById("phoneInput");
+
+            phoneInput.addEventListener("input", function (e) {
+                let value = e.target.value.replace(/\D/g, "");
+
+                if (value.startsWith("0")) {
+                    value = value.substring(1);
+                }
+
+                if (value.length > 10) {
+                    value = value.substring(0, 10);
+                }
+
+                let formatted = "";
+
+                if (value.length > 0) {
+                    formatted += "(" + value.substring(0, Math.min(3, value.length));
+                }
+                if (value.length >= 3) {
+                    formatted += ")";
+                }
+                if (value.length > 3) {
+                    formatted += " " + value.substring(3, Math.min(6, value.length));
+                }
+                if (value.length > 6) {
+                    formatted += " " + value.substring(6, Math.min(8, value.length));
+                }
+                if (value.length > 8) {
+                    formatted += " " + value.substring(8, Math.min(10, value.length));
+                }
+
+                e.target.value = formatted;
+            });
+        });
+    </script>
+}

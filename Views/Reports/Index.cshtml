@@ -1,0 +1,222 @@
+@model ReportViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-6">
+        <div class="dashboard-panel h-100">
+            <div class="panel-header">
+                <div>
+                    <h5>En Çok Ödünç Alınan Kitaplar</h5>
+                    <p>Öne çıkan kitap performans raporu</p>
+                </div>
+                <span class="panel-badge">Top 10</span>
+            </div>
+
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Kitap</th>
+                        <th>Adet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.TopBorrowedBooks)
+                    {
+                        <tr>
+                            <td>@item.BookName</td>
+                            <td>
+                                <span class="badge bg-success">@item.BorrowCount</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel h-100">
+            <div class="panel-header">
+                <div>
+                    <h5>En Aktif Üyeler</h5>
+                    <p>Sistemi en çok kullanan üyeler</p>
+                </div>
+                <span class="panel-badge">Aktif</span>
+            </div>
+
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Üye</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MostActiveMembers)
+                    {
+                        <tr>
+                            <td>@item.MemberName</td>
+                            <td>
+                                <span class="badge bg-info">@item.BorrowCount</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel h-100">
+            <div class="panel-header">
+                <div>
+                    <h5>Kategoriye Göre Kitap Sayısı</h5>
+                    <p>Kategori bazlı dağılım tablosu</p>
+                </div>
+                <span class="panel-badge">Dağılım</span>
+            </div>
+
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Kitap Sayısı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CategoryBookCounts)
+                    {
+                        <tr>
+                            <td>@item.CategoryName</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">@item.BookCount</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel h-100">
+            <div class="panel-header">
+                <div>
+                    <h5>Aylık Ödünç Alma Raporu</h5>
+                    <p>Zaman bazlı yoğunluk analizi</p>
+                </div>
+                <span class="panel-badge">Aylık</span>
+            </div>
+
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Ay</th>
+                        <th>Adet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MonthlyBorrows)
+                    {
+                        <tr>
+                            <td>@item.Month</td>
+                            <td>
+                                <span class="badge bg-danger">@item.Count</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>Top Borrowed Books Grafiği</h5>
+                    <p>En çok ödünç alınan kitapların görsel analizi</p>
+                </div>
+                <span class="panel-badge">Grafik</span>
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="topBorrowedBooksChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>Monthly Borrow Grafiği</h5>
+                    <p>Aylık ödünç alma hareketlerinin çizgisel görünümü</p>
+                </div>
+                <span class="panel-badge">Trend</span>
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="monthlyBorrowReportChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const topBookLabels = @Html.Raw(JsonSerializer.Serialize(Model.TopBorrowedBooks.Select(x => x.BookName).ToList()));
+        const topBookData = @Html.Raw(JsonSerializer.Serialize(Model.TopBorrowedBooks.Select(x => x.BorrowCount).ToList()));
+        const monthlyLabels = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyBorrows.Select(x => x.Month).ToList()));
+        const monthlyData = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyBorrows.Select(x => x.Count).ToList()));
+
+        new Chart(document.getElementById('topBorrowedBooksChart'), {
+            type: 'bar',
+            data: {
+                labels: topBookLabels,
+                datasets: [{
+                    label: 'Ödünç Sayısı',
+                    data: topBookData,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('monthlyBorrowReportChart'), {
+            type: 'line',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Aylık Ödünç',
+                    data: monthlyData,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    </script>
+}

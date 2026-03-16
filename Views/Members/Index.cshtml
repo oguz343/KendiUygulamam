@@ -1,0 +1,107 @@
+@model MemberListViewModel
+@{
+    ViewData["Title"] = "Üyeler";
+}
+
+<div class="dashboard-panel">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">Üye Yönetimi</h2>
+            <p class="text-secondary mb-0">Üyeleri ara, düzenle ve yönet.</p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-person-plus-fill me-1"></i> Yeni Üye
+            </a>
+
+            <a asp-action="Passive" class="btn btn-outline-secondary">
+                <i class="bi bi-archive me-1"></i> Pasif Üyeler
+            </a>
+        </div>
+    </div>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="text"
+                   name="searchTerm"
+                   value="@Model.SearchTerm"
+                   class="form-control"
+                   placeholder="Üye ara..." />
+        </div>
+
+        <div class="col-md-auto d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-search me-1"></i> Ara
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle me-1"></i> Temizle
+            </a>
+        </div>
+    </form>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>TC</th>
+                <th>Okul No</th>
+                <th>Telefon</th>
+                <th>Sınıf</th>
+                <th class="text-end">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PagedMembers.Items.Any())
+            {
+                @foreach (var item in Model.PagedMembers.Items)
+                {
+                    <tr>
+                        <td>@item.Name @item.Surname</td>
+                        <td>@item.TC</td>
+                        <td>@item.SchoolNumber</td>
+                        <td>@item.PhoneNumber</td>
+                        <td>
+                            <span class="badge bg-info">@item.Class</span>
+                        </td>
+                        <td class="text-end d-flex justify-content-end gap-2 flex-wrap">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square me-1"></i> Düzenle
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                <i class="bi bi-person-dash-fill me-1"></i> Pasife Al
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">Üye bulunamadı.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (Model.PagedMembers.TotalPages > 1)
+    {
+        <div class="mt-4">
+            <ul class="pagination mb-0">
+                @for (int i = 1; i <= Model.PagedMembers.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PagedMembers.PageNumber ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchTerm="@Model.SearchTerm">
+                            @i
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</div>

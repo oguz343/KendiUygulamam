@@ -1,0 +1,56 @@
+@model Book
+@{
+    ViewData["Title"] = "Kitap Düzenle";
+    var categories = ViewBag.Categories as List<Category>;
+    var authors = ViewBag.Authors as List<Author>;
+}
+
+<h2>Kitap Düzenle</h2>
+
+<form asp-action="Edit" method="post" class="card p-4">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="BookName" class="form-label"></label>
+        <input asp-for="BookName" class="form-control" />
+        <span asp-validation-for="BookName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" class="form-select">
+            <option value="">Kategori Seçiniz</option>
+            @foreach (var item in categories!)
+            {
+                <option value="@item.Id">@item.CategoryName</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AuthorId" class="form-label"></label>
+        <select asp-for="AuthorId" class="form-select">
+            <option value="">Yazar Seçiniz</option>
+            @foreach (var item in authors!)
+            {
+                <option value="@item.Id">@item.Name @item.Surname</option>
+            }
+        </select>
+        <span asp-validation-for="AuthorId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}$$

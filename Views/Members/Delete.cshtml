@@ -1,0 +1,55 @@
+@model Member
+@{
+    ViewData["Title"] = "Üyeyi Pasife Al";
+}
+
+<div class="form-panel">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="stat-icon stat-card-pink" style="width:58px;height:58px;">
+            <i class="bi bi-person-dash-fill"></i>
+        </div>
+        <div>
+            <h2 class="mb-1">Üyeyi Pasife Al</h2>
+            <p class="text-secondary mb-0">Üye silinmez, sadece aktif listeden çıkarılır.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-warning mb-4">
+        <strong>@Model.Name @Model.Surname</strong> adlı üyeyi pasife almak istediğine emin misin?
+    </div>
+
+    <div class="dashboard-panel mb-4">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <strong>Ad Soyad:</strong><br />
+                @Model.Name @Model.Surname
+            </div>
+            <div class="col-md-6">
+                <strong>TC:</strong><br />
+                @Model.TC
+            </div>
+            <div class="col-md-6">
+                <strong>Okul Numarası:</strong><br />
+                @Model.SchoolNumber
+            </div>
+            <div class="col-md-6">
+                <strong>Sınıf:</strong><br />
+                @Model.Class
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input asp-for="Id" type="hidden" />
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-person-dash-fill me-1"></i> Pasife Al
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+        </div>
+    </form>
+</div>

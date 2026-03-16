@@ -1,0 +1,33 @@
+@model BorrowCreateViewModel
+@{
+    ViewData["Title"] = "Ödünç Ver";
+}
+
+<h2>Yeni Ödünç Ver</h2>
+
+<form asp-action="Create" method="post" class="card p-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label"></label>
+        <select asp-for="BookId" asp-items="Model.Books" class="form-select">
+            <option value="">Kitap Seçiniz</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MemberId" class="form-label"></label>
+        <select asp-for="MemberId" asp-items="Model.Members" class="form-select">
+            <option value="">Üye Seçiniz</option>
+        </select>
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Ödünç Ver</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

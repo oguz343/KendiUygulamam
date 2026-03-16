@@ -1,0 +1,266 @@
+﻿@model DashboardViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="hero-panel mb-4">
+    <div class="hero-content">
+        <div>
+            <span class="hero-badge">
+                <i class="bi bi-gem"></i>
+                Lüks Yönetim Paneli
+            </span>
+
+            <h2 class="hero-title">Kütüphaneyi tek ekrandan yönet</h2>
+            <p class="hero-text">
+                Kitaplar, üyeler, stok, ödünç işlemleri ve raporlar tek merkezde.
+                Daha premium, daha net ve daha etkileyici bir görünüm.
+            </p>
+
+            <div class="hero-actions">
+                <a asp-controller="Books" asp-action="Index" class="btn hero-btn-primary">
+                    <i class="bi bi-book-fill"></i> Kitaplara Git
+                </a>
+                <a asp-controller="Reports" asp-action="Index" class="btn hero-btn-secondary">
+                    <i class="bi bi-bar-chart-line-fill"></i> Raporları Aç
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-stats-box">
+            <div class="hero-mini-grid">
+                <div class="hero-mini-card">
+                    <span>Toplam Kitap</span>
+                    <strong>@Model.TotalBooks</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span>Toplam Üye</span>
+                    <strong>@Model.TotalMembers</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span>Ödünçte</span>
+                    <strong>@Model.BorrowedBooks</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span>Stoktaki Kitap</span>
+                    <strong>@Model.InStockBooks</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="stats-grid mb-4">
+    <div class="stat-card stat-card-blue">
+        <div class="stat-icon"><i class="bi bi-book-fill"></i></div>
+        <div>
+            <div class="stat-label">Toplam Kitap</div>
+            <div class="stat-value">@Model.TotalBooks</div>
+            <div class="stat-subtext">Sistemdeki tüm kitap kayıtları</div>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-purple">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+            <div class="stat-label">Toplam Üye</div>
+            <div class="stat-value">@Model.TotalMembers</div>
+            <div class="stat-subtext">Kayıtlı üyeler</div>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-orange">
+        <div class="stat-icon"><i class="bi bi-tags-fill"></i></div>
+        <div>
+            <div class="stat-label">Toplam Kategori</div>
+            <div class="stat-value">@Model.TotalCategories</div>
+            <div class="stat-subtext">Kategori çeşitliliği</div>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-pink">
+        <div class="stat-icon"><i class="bi bi-vector-pen"></i></div>
+        <div>
+            <div class="stat-label">Toplam Yazar</div>
+            <div class="stat-value">@Model.TotalAuthors</div>
+            <div class="stat-subtext">Yazar kayıtları</div>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-green">
+        <div class="stat-icon"><i class="bi bi-arrow-left-right"></i></div>
+        <div>
+            <div class="stat-label">Ödünçteki Kitap</div>
+            <div class="stat-value">@Model.BorrowedBooks</div>
+            <div class="stat-subtext">Henüz iade edilmemiş</div>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-cyan">
+        <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <div>
+            <div class="stat-label">İade Edilen</div>
+            <div class="stat-value">@Model.ReturnedBooks</div>
+            <div class="stat-subtext">Tamamlanan işlemler</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>Kategori Dağılımı</h5>
+                    <p>Koleksiyonun kategori bazlı görünümü</p>
+                </div>
+                <span class="panel-badge">Dağılım</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>Aylık Ödünç Sayısı</h5>
+                    <p>Zaman bazlı işlem yoğunluğu</p>
+                </div>
+                <span class="panel-badge">Trend</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="monthlyBorrowChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>En Çok Ödünç Alınan Kitaplar</h5>
+                    <p>Popüler kitapların performansı</p>
+                </div>
+                <span class="panel-badge">Top 5</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="topBooksChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h5>En Aktif Üyeler</h5>
+                    <p>Sistemi en yoğun kullanan üyeler</p>
+                </div>
+                <span class="panel-badge">Aktif</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="activeMembersChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const categoryLabels = @Html.Raw(JsonSerializer.Serialize(Model.CategoryLabels));
+        const categoryData = @Html.Raw(JsonSerializer.Serialize(Model.CategoryBookCounts));
+        const monthlyLabels = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyBorrowLabels));
+        const monthlyData = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyBorrowCounts));
+        const topBookLabels = @Html.Raw(JsonSerializer.Serialize(Model.TopBookLabels));
+        const topBookData = @Html.Raw(JsonSerializer.Serialize(Model.TopBookCounts));
+        const memberLabels = @Html.Raw(JsonSerializer.Serialize(Model.ActiveMemberLabels));
+        const memberData = @Html.Raw(JsonSerializer.Serialize(Model.ActiveMemberCounts));
+
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'doughnut',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    data: categoryData,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                cutout: '62%'
+            }
+        });
+
+        new Chart(document.getElementById('monthlyBorrowChart'), {
+            type: 'line',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Ödünç Sayısı',
+                    data: monthlyData,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('topBooksChart'), {
+            type: 'bar',
+            data: {
+                labels: topBookLabels,
+                datasets: [{
+                    label: 'Ödünç Sayısı',
+                    data: topBookData,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('activeMembersChart'), {
+            type: 'bar',
+            data: {
+                labels: memberLabels,
+                datasets: [{
+                    label: 'İşlem Sayısı',
+                    data: memberData,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    </script>
+}

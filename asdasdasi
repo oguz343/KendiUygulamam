@@ -1,0 +1,17 @@
+KendiUygulamam
+ ┣ Controllers
+ ┣ Data
+ ┣ Models
+ ┣ ViewModels
+ ┣ Views
+ ┃ ┣ Authors
+ ┃ ┣ Books
+ ┃ ┣ Borrow
+ ┃ ┣ Categories
+ ┃ ┣ Home
+ ┃ ┣ Members
+ ┃ ┣ Reports
+ ┃ ┗ Shared
+ ┣ wwwroot
+ ┣ Program.cs
+ ┗ appsettings.json
