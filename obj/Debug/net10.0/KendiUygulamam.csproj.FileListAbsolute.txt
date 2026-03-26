@@ -212,3 +212,4 @@ C:\Users\ob371\Desktop\KendiUygulamam\obj\Debug\net10.0\refint\KendiUygulamam.dl
 C:\Users\ob371\Desktop\KendiUygulamam\obj\Debug\net10.0\KendiUygulamam.pdb
 C:\Users\ob371\Desktop\KendiUygulamam\obj\Debug\net10.0\KendiUygulamam.genruntimeconfig.cache
 C:\Users\ob371\Desktop\KendiUygulamam\obj\Debug\net10.0\ref\KendiUygulamam.dll
+C:\Users\ob371\Desktop\KendiUygulamam\obj\Debug\net10.0\KendiUygulamam.sourcelink.json

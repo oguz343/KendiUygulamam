@@ -1,6 +1,10 @@
 @model Member
+@using Microsoft.AspNetCore.Mvc.Rendering
+
 @{
     ViewData["Title"] = "Üye Düzenle";
+    var classList = ViewBag.ClassList as List<SelectListItem> ?? new List<SelectListItem>();
+    var sectionList = ViewBag.SectionList as List<SelectListItem> ?? new List<SelectListItem>();
 }
 
 <h2>Üye Düzenle</h2>
@@ -15,30 +19,49 @@
             <input asp-for="Name" class="form-control" />
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
+
         <div class="col-md-6 mb-3">
             <label asp-for="Surname" class="form-label"></label>
             <input asp-for="Surname" class="form-control" />
             <span asp-validation-for="Surname" class="text-danger"></span>
         </div>
+
         <div class="col-md-6 mb-3">
             <label asp-for="TC" class="form-label"></label>
             <input asp-for="TC" class="form-control" />
             <span asp-validation-for="TC" class="text-danger"></span>
         </div>
+
         <div class="col-md-6 mb-3">
             <label asp-for="SchoolNumber" class="form-label"></label>
             <input asp-for="SchoolNumber" class="form-control" />
             <span asp-validation-for="SchoolNumber" class="text-danger"></span>
         </div>
+
         <div class="col-md-6 mb-3">
             <label asp-for="PhoneNumber" class="form-label"></label>
             <input asp-for="PhoneNumber" class="form-control" id="phoneInput" placeholder="(5__) ___ __ __" />
             <span asp-validation-for="PhoneNumber" class="text-danger"></span>
         </div>
-        <div class="col-md-6 mb-3">
+
+        <div class="col-md-3 mb-3">
             <label asp-for="Class" class="form-label"></label>
-            <input asp-for="Class" class="form-control" />
+            <select asp-for="Class" asp-items="classList" class="form-select">
+                <option value="">Sınıf Seçiniz</option>
+            </select>
             <span asp-validation-for="Class" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label">Şube</label>
+            <select name="selectedSection" class="form-select">
+                <option value="">Şube Seçiniz</option>
+                @foreach (var item in sectionList)
+                {
+                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                }
+            </select>
+            <span class="text-danger">@Html.ValidationMessage("selectedSection")</span>
         </div>
     </div>
 

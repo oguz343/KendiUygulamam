@@ -90,17 +90,18 @@ public class ApplicationDbContext : DbContext
             new Book { Id = 3, BookName = "Beyoğlu Rapsodisi", CategoryId = 1, AuthorId = 1, Stock = 4 }
         );
 
-        modelBuilder.Entity<Member>().HasData(
-            new Member
-            {
-                Id = 1,
-                Name = "Oğuzhan",
-                Surname = "Yılmaz",
-                TC = "12345678901",
-                SchoolNumber = "1001",
-                PhoneNumber = "5551112233",
-                Class = "12-A"
-            }
-        );
+       modelBuilder.Entity<Member>().HasData(
+    new Member
+    {
+        Id = 1,
+        Name = "Oğuzhan",
+        Surname = "Bolat",
+        TC = "12345678901",
+        SchoolNumber = "1001",
+        PhoneNumber = "(555) 111 22 33",
+        Class = "12/A",
+        IsActive = true
+    }
+);
     }
 }

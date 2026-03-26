@@ -287,12 +287,12 @@ namespace KendiUygulamam.Migrations
                         new
                         {
                             Id = 1,
-                            Class = "12-A",
+                            Class = "12/A",
                             IsActive = true,
                             Name = "Oğuzhan",
-                            PhoneNumber = "5551112233",
+                            PhoneNumber = "(555) 111 22 33",
                             SchoolNumber = "1001",
-                            Surname = "Yılmaz",
+                            Surname = "Bolat",
                             TC = "12345678901"
                         });
                 });
